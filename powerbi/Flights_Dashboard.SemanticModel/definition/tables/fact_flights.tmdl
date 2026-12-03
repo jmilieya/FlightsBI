@@ -1,0 +1,843 @@
+table fact_flights
+	lineageTag: a81302f1-c691-5ccd-bed7-8a57d3b6656e
+
+	measure 'Nb vols' = COUNTROWS ( fact_flights )
+		formatString: #,0
+		displayFolder: Volumes
+		lineageTag: 0fad0842-cff9-5773-98e9-dab29ab642a4
+
+	measure 'Nb vols operes' = CALCULATE ( [Nb vols], fact_flights[is_cancelled] = FALSE (), fact_flights[is_diverted] = FALSE () )
+		formatString: #,0
+		displayFolder: Volumes
+		lineageTag: d86b911b-0efb-5cc8-8954-9cb5523880d7
+
+	measure 'Nb vols retard 15 min' = CALCULATE ( [Nb vols operes], fact_flights[is_delayed_15] = TRUE () )
+		formatString: #,0
+		displayFolder: Volumes
+		lineageTag: f57a15d0-381c-5068-accd-8225f20f0347
+
+	measure 'Nb vols annules' = CALCULATE ( [Nb vols], fact_flights[is_cancelled] = TRUE () )
+		formatString: #,0
+		displayFolder: Volumes
+		lineageTag: 9c720c32-339a-53a2-8f72-0cf2017e72fd
+
+	measure 'Taux retard 15 min' = DIVIDE ( [Nb vols retard 15 min], [Nb vols operes] )
+		formatString: 0.0%
+		displayFolder: Taux
+		lineageTag: 7d0b8b09-90aa-5fdd-990f-9aa54117e654
+
+	measure 'Taux annulation' = DIVIDE ( [Nb vols annules], [Nb vols] )
+		formatString: 0.00%
+		displayFolder: Taux
+		lineageTag: 07c74b82-94be-502c-b578-89ee4ed03609
+
+	measure 'Retard moyen arrivee (min)' = AVERAGE ( fact_flights[arrival_delay] )
+		formatString: 0.0
+		displayFolder: Retards
+		lineageTag: 25804d78-bcfb-5d02-9ba0-d1b1b521036e
+
+	measure 'Taxi out moyen (min)' = AVERAGE ( fact_flights[taxi_out] )
+		formatString: 0.0
+		displayFolder: Retards
+		lineageTag: eb41ac16-5ec4-54ad-9338-b18976f8045f
+
+	measure 'Min retard - Systeme aerien' = SUM ( fact_flights[air_system_delay] )
+		formatString: #,0
+		displayFolder: Causes - minutes
+		lineageTag: a7f6240c-f3d4-5c89-96d5-2cdebb94554c
+
+	measure 'Min retard - Securite' = SUM ( fact_flights[security_delay] )
+		formatString: #,0
+		displayFolder: Causes - minutes
+		lineageTag: 279b84ab-fa98-5e68-b4e3-5c5be7ffaf99
+
+	measure 'Min retard - Compagnie' = SUM ( fact_flights[airline_delay] )
+		formatString: #,0
+		displayFolder: Causes - minutes
+		lineageTag: 58862399-c67f-5fc2-b954-aa728c7f5c28
+
+	measure 'Min retard - Avion precedent' = SUM ( fact_flights[late_aircraft_delay] )
+		formatString: #,0
+		displayFolder: Causes - minutes
+		lineageTag: f0c83560-df82-51f2-a10c-06fcad66609e
+
+	measure 'Min retard - Meteo' = SUM ( fact_flights[weather_delay] )
+		formatString: #,0
+		displayFolder: Causes - minutes
+		lineageTag: 26989eba-616a-5c36-af95-c1d1adb4408f
+
+	measure 'Min retard - Total causes' = [Min retard - Systeme aerien] + [Min retard - Securite] + [Min retard - Compagnie] + [Min retard - Avion precedent] + [Min retard - Meteo]
+		formatString: #,0
+		displayFolder: Causes - minutes
+		lineageTag: 4984cf28-0882-56d8-8ce1-aea29c51b389
+
+	measure 'Part retard - Systeme aerien' = DIVIDE ( [Min retard - Systeme aerien], [Min retard - Total causes] )
+		formatString: 0.0%
+		displayFolder: Causes - part
+		lineageTag: e3894499-5cd2-504d-9e06-488b88e8f9a9
+
+	measure 'Part retard - Securite' = DIVIDE ( [Min retard - Securite], [Min retard - Total causes] )
+		formatString: 0.0%
+		displayFolder: Causes - part
+		lineageTag: 2736f4de-70ab-52dd-a260-530de487d251
+
+	measure 'Part retard - Compagnie' = DIVIDE ( [Min retard - Compagnie], [Min retard - Total causes] )
+		formatString: 0.0%
+		displayFolder: Causes - part
+		lineageTag: 192106c8-4258-57f6-8bb6-c2153840b480
+
+	measure 'Part retard - Avion precedent' = DIVIDE ( [Min retard - Avion precedent], [Min retard - Total causes] )
+		formatString: 0.0%
+		displayFolder: Causes - part
+		lineageTag: eca0324b-46e7-541e-9822-a7733e1c7585
+
+	measure 'Part retard - Meteo' = DIVIDE ( [Min retard - Meteo], [Min retard - Total causes] )
+		formatString: 0.0%
+		displayFolder: Causes - part
+		lineageTag: 71f716d3-820a-5a19-a86a-46ae9725c0c7
+
+	measure 'Min retard (cause)' = SWITCH ( SELECTEDVALUE ( Cause[Cause] ), "Système aérien", [Min retard - Systeme aerien], "Sécurité", [Min retard - Securite], "Compagnie", [Min retard - Compagnie], "Avion précédent", [Min retard - Avion precedent], "Météo", [Min retard - Meteo] )
+		formatString: #,0
+		displayFolder: Causes - axe
+		lineageTag: db76ec8c-853f-5ff4-9f7c-ea2de9f7734f
+
+	measure 'Part retard (cause)' = DIVIDE ( [Min retard (cause)], [Min retard - Total causes] )
+		formatString: 0.0%
+		displayFolder: Causes - axe
+		lineageTag: 5d140d31-0e18-5f5e-86e9-a8d5b536f3a0
+
+	measure 'Min retard par vol opere (cause)' = DIVIDE ( [Min retard (cause)], [Nb vols operes] )
+		formatString: 0.0
+		displayFolder: Causes - axe
+		lineageTag: 5017054a-f937-56ce-be41-28817d3f1223
+
+	measure 'Rang aeroport (volume)' = IF ( HASONEVALUE ( dim_airport[iata_code] ), RANKX ( ALL ( dim_airport ), [Nb vols] ) )
+		formatString: 0
+		displayFolder: Aeroports
+		lineageTag: ced01c11-5962-5d0d-91e1-6c63705939f8
+
+	measure 'Nb vols (top 15)' = IF ( [Rang aeroport (volume)] <= 15, [Nb vols] )
+		formatString: #,0
+		displayFolder: Aeroports
+		lineageTag: 5fbb4503-fa82-5b6e-a5ba-779290afdb72
+
+	measure 'Taux retard (top 15)' = IF ( [Rang aeroport (volume)] <= 15, [Taux retard 15 min] )
+		formatString: 0.0%
+		displayFolder: Aeroports
+		lineageTag: c185933f-dad7-5ea8-9967-063a2c538b35
+
+	measure 'Taxi out moyen (top 15)' = IF ( [Rang aeroport (volume)] <= 15, [Taxi out moyen (min)] )
+		formatString: 0.0
+		displayFolder: Aeroports
+		lineageTag: 2d234414-fdb4-566f-9a36-07ff13903e97
+
+	measure 'Conclusion p1' =
+			VAR moy = [Taux retard 15 min]
+			VAR c =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_airline[airline_name] ), "@t", [Taux retard 15 min], "@n", [Nb vols operes] ),
+			        [@n] > 0 && NOT ISBLANK ( [@t] ) )
+			VAR pire = TOPN ( 1, c, [@t], DESC )
+			VAR mieux = TOPN ( 1, c, [@t], ASC )
+			RETURN
+			    IF ( ISEMPTY ( c ), "Sélection trop restreinte pour conclure", "1 vol opéré sur " & FORMAT ( DIVIDE ( 1, moy ), "0" )
+			        & " arrive en retard ; compagnie la moins ponctuelle : " & MAXX ( pire, dim_airline[airline_name] )
+			        & " (" & FORMAT ( MAXX ( pire, [@t] ), "0.0 %" ) & ")" )
+		displayFolder: Conclusions
+		lineageTag: 391ffb0f-4874-59a6-a7b3-b2f2abf87fc3
+
+	measure 'Conclusion p2' =
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( Cause[Cause] ), "@p", [Part retard (cause)] ), NOT ISBLANK ( [@p] ) )
+			VAR top1 = TOPN ( 1, t, [@p], DESC )
+			RETURN
+			    IF ( ISEMPTY ( t ), "Sélection trop restreinte pour conclure", "« " & MAXX ( top1, Cause[Cause] ) & " » est la 1re cause ("
+			        & FORMAT ( MAXX ( top1, [@p] ), "0 %" ) & " des minutes) ; compagnie + avion précédent : "
+			        & FORMAT ( [Part retard - Compagnie] + [Part retard - Avion precedent], "0 %" ) )
+		displayFolder: Conclusions
+		lineageTag: c06e568f-1294-5ff8-a916-2886d9c5b59e
+
+	measure 'Conclusion p4' =
+			VAR tot = [Nb vols operes]
+			VAR c =
+			    FILTER (
+			        ADDCOLUMNS ( CROSSJOIN ( VALUES ( dim_date[jour_semaine] ), VALUES ( dim_time_slot[hour_key] ) ),
+			            "@t", [Taux retard 15 min], "@n", [Nb vols operes] ),
+			        [@n] >= 0.002 * tot && NOT ISBLANK ( [@t] ) )
+			VAR mieux = TOPN ( 1, c, [@t], ASC )
+			VAR pire = TOPN ( 1, c, [@t], DESC )
+			RETURN
+			    IF ( ISEMPTY ( c ), "Sélection trop restreinte pour conclure", "Créneau le plus sûr : " & MAXX ( mieux, dim_date[jour_semaine] ) & " "
+			        & MAXX ( mieux, dim_time_slot[hour_key] ) & "h (" & FORMAT ( MAXX ( mieux, [@t] ), "0 %" )
+			        & ") ; le plus risqué : " & MAXX ( pire, dim_date[jour_semaine] ) & " " & MAXX ( pire, dim_time_slot[hour_key] )
+			        & "h (" & FORMAT ( MAXX ( pire, [@t] ), "0 %" ) & ")" )
+		displayFolder: Conclusions
+		lineageTag: c78fae59-6920-5f89-9efb-26deb6633f3e
+
+	measure 'Conclusion p5' =
+			VAR moyx = [Taxi out moyen (min)]
+			VAR a =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_airport[iata_code] ),
+			            "@r", [Rang aeroport (volume)], "@t", [Taux retard 15 min], "@x", [Taxi out moyen (min)],
+			            "@c", CALCULATE ( COUNT ( fact_flights[taxi_out] ) ), "@v", CALCULATE ( MAX ( dim_airport[city] ) ) ),
+			        [@r] <= 15 && NOT ISBLANK ( [@t] ) )
+			VAR tx = TOPN ( 1, a, [@x], DESC )
+			VAR tw = TOPN ( 1, a, [@t], DESC )
+			VAR tb = TOPN ( 1, a, [@t], ASC )
+			RETURN
+			    IF ( ISEMPTY ( a ), "Sélection trop restreinte pour conclure", "Top 15 par départs : " & MAXX ( tw, dim_airport[iata_code] ) & " a le plus fort taux de retard ("
+			        & FORMAT ( MAXX ( tw, [@t] ), "0.0 %" ) & "), " & MAXX ( tx, dim_airport[iata_code] ) & " le roulage le plus long ("
+			        & FORMAT ( MAXX ( tx, [@x] ), "0.0" ) & " min)" )
+		displayFolder: Conclusions
+		lineageTag: 8bbcbd4f-5aee-52e8-8485-99639b774fce
+
+	measure 'Conclusion p3' =
+			VAR moyr = [Retard moyen arrivee (min)]
+			VAR rk =
+			    FILTER (
+			        ADDCOLUMNS ( GENERATESERIES ( 1, 8, 1 ),
+			            "@r", VAR v = [Value] RETURN CALCULATE ( [Retard moyen arrivee (min)], fact_flights[rang_vol_jour] = v ) ),
+			        NOT ISBLANK ( [@r] ) )
+			VAR rmin = MINX ( rk, [Value] )
+			VAR rmax = MAXX ( rk, [Value] )
+			VAR dmin = MAXX ( FILTER ( rk, [Value] = rmin ), [@r] )
+			VAR dmax = MAXX ( FILTER ( rk, [Value] = rmax ), [@r] )
+			VAR tot = [Nb vols operes]
+			VAR moy = [Taux retard 15 min]
+			VAR h =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_time_slot[hour_key] ), "@t", [Taux retard 15 min], "@n", [Nb vols operes] ),
+			        [@n] >= 0.01 * tot && NOT ISBLANK ( [@t] ) )
+			VAR mieux = TOPN ( 1, h, [@t], ASC )
+			VAR pire = TOPN ( 1, h, [@t], DESC )
+			VAR hb = MAXX ( mieux, dim_time_slot[hour_key] )
+			VAR hw = MAXX ( pire, dim_time_slot[hour_key] )
+			VAR tb = MAXX ( mieux, [@t] )
+			VAR tw = MAXX ( pire, [@t] )
+			RETURN
+			    IF ( ISEMPTY ( rk ), "Sélection trop restreinte pour conclure", IF ( ISEMPTY ( h ), "Sélection trop restreinte pour conclure", "Retard moyen : " & FORMAT ( dmin, "0.0" ) & " min au " & IF ( rmin = 1, "1er vol", rmin & "e vol" ) & IF ( rmin = 8, " et +", "" ) & " de l'avion, " & FORMAT ( dmax, "0.0" ) & " min au " & IF ( rmax = 1, "1er vol", rmax & "e vol" ) & IF ( rmax = 8, " et +", "" ) & " ; pire heure de départ : " & hw & "h (" & FORMAT ( tw, "0 %" ) & ")" ) )
+		displayFolder: Conclusions
+		lineageTag: 366469fa-5da6-5ff7-9d57-c1e453590020
+
+	measure 'Taux retard (ref 2015)' = CALCULATE ( [Taux retard 15 min], REMOVEFILTERS () )
+		formatString: 0.0%
+		displayFolder: Presentation
+		lineageTag: 8e743c56-4a70-560b-b5c6-fbb33fbdbe6d
+
+	measure 'Taux annulation (ref 2015)' = CALCULATE ( [Taux annulation], REMOVEFILTERS () )
+		formatString: 0.00%
+		displayFolder: Presentation
+		lineageTag: 436a9a77-8f43-53c3-8ca6-802b7bf26222
+
+	measure 'KPI retard - comparaison' =
+			VAR e = [Taux retard 15 min] - [Taux retard (ref 2015)]
+			RETURN
+			    IF ( ABS ( e ) < 0.0005, "égal à la moyenne 2015",
+			        IF ( e > 0, "+", "" ) & FORMAT ( e * 100, "0.0" ) & " pt vs moyenne 2015 (" & FORMAT ( [Taux retard (ref 2015)], "0.0 %" ) & ")" )
+		displayFolder: Presentation
+		lineageTag: f8eebad6-030b-5a45-91c0-30f237de2d7b
+
+	measure 'KPI retard - couleur' =
+			VAR e = [Taux retard 15 min] - [Taux retard (ref 2015)]
+			RETURN IF ( ABS ( e ) < 0.0005, "#9FB3C8", IF ( e > 0, "#E86450", "#3DBE7A" ) )
+		displayFolder: Presentation
+		lineageTag: 90b4742c-d073-5226-9dec-26315d61f633
+
+	measure 'Couleur retard vs moyenne' =
+			IF ( [Taux retard 15 min]
+			        > CALCULATE ( [Taux retard 15 min], ALLSELECTED ( dim_airline ), ALLSELECTED ( dim_time_slot ),
+			            ALLSELECTED ( dim_date ), ALLSELECTED ( dim_airport ) ),
+			    "#E5533D", "#3DBE7A" )
+		displayFolder: Presentation
+		lineageTag: 63deb8f1-9fe4-5a07-9072-705c446bbba1
+
+	measure 'T mois' =
+			VAR m = FILTER ( ADDCOLUMNS ( VALUES ( dim_date[month_name] ), "@t", [Taux retard 15 min] ), NOT ISBLANK ( [@t] ) )
+			VAR pire = TOPN ( 1, m, [@t], DESC )
+			VAR mieux = TOPN ( 1, m, [@t], ASC )
+			RETURN
+			    IF ( ISEMPTY ( m ), "Sélection trop restreinte pour conclure", "Pire mois : " & MAXX ( pire, dim_date[month_name] ) & " (" & FORMAT ( MAXX ( pire, [@t] ), "0 %" )
+			        & "), meilleur : " & MAXX ( mieux, dim_date[month_name] ) & " (" & FORMAT ( MAXX ( mieux, [@t] ), "0 %" ) & ")" )
+		displayFolder: Presentation - titres
+		lineageTag: e292118f-9080-54b8-b7fe-ebc1123aaf30
+
+	measure 'T compagnie' =
+			VAR moy = [Taux retard 15 min]
+			VAR c =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_airline[airline_name] ), "@t", [Taux retard 15 min], "@n", [Nb vols operes] ),
+			        [@n] > 0 && NOT ISBLANK ( [@t] ) )
+			VAR pire = TOPN ( 1, c, [@t], DESC )
+			VAR mieux = TOPN ( 1, c, [@t], ASC )
+			RETURN
+			    IF ( ISEMPTY ( c ), "Sélection trop restreinte pour conclure", "De " & FORMAT ( MAXX ( mieux, [@t] ), "0 %" ) & " (" & MAXX ( mieux, dim_airline[airline_name] )
+			        & ") à " & FORMAT ( MAXX ( pire, [@t] ), "0 %" ) & " (" & MAXX ( pire, dim_airline[airline_name] ) & ") de vols en retard" )
+		displayFolder: Presentation - titres
+		lineageTag: ae6d17e0-76b1-593b-af1d-128b1ae94af3
+
+	measure 'T causes compagnie' =
+			VAR c =
+			    FILTER ( ADDCOLUMNS ( VALUES ( dim_airline[airline_name] ),
+			        "@m", DIVIDE ( [Min retard - Total causes], [Nb vols operes] ) ), NOT ISBLANK ( [@m] ) )
+			VAR top1 = TOPN ( 1, c, [@m], DESC )
+			RETURN
+			    IF ( ISEMPTY ( c ), "Sélection trop restreinte pour conclure", MAXX ( top1, dim_airline[airline_name] ) & " : " & FORMAT ( MAXX ( top1, [@m] ), "0.0" )
+			        & " min de retard par vol opéré, le niveau le plus élevé" )
+		displayFolder: Presentation - titres
+		lineageTag: eb01b4d4-c84e-52cb-a71d-073086109bab
+
+	measure 'T part causes' =
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( Cause[Cause] ), "@p", [Part retard (cause)] ), NOT ISBLANK ( [@p] ) )
+			VAR top1 = TOPN ( 1, t, [@p], DESC )
+			RETURN
+			    IF ( ISEMPTY ( t ), "Sélection trop restreinte pour conclure", "« " & MAXX ( top1, Cause[Cause] ) & " » explique " & FORMAT ( MAXX ( top1, [@p] ), "0 %" )
+			        & " des minutes de retard" )
+		displayFolder: Presentation - titres
+		lineageTag: c2118708-55cb-5065-b60e-afee8b4f5d54
+
+	measure 'T rang' =
+			VAR moyr = [Retard moyen arrivee (min)]
+			VAR rk =
+			    FILTER (
+			        ADDCOLUMNS ( GENERATESERIES ( 1, 8, 1 ),
+			            "@r", VAR v = [Value] RETURN CALCULATE ( [Retard moyen arrivee (min)], fact_flights[rang_vol_jour] = v ) ),
+			        NOT ISBLANK ( [@r] ) )
+			VAR rmin = MINX ( rk, [Value] )
+			VAR rmax = MAXX ( rk, [Value] )
+			VAR dmin = MAXX ( FILTER ( rk, [Value] = rmin ), [@r] )
+			VAR dmax = MAXX ( FILTER ( rk, [Value] = rmax ), [@r] )
+			RETURN
+			    IF ( ISEMPTY ( rk ), "Sélection trop restreinte pour conclure", "Le retard moyen passe de " & FORMAT ( dmin, "0.0" ) & " min (" & IF ( rmin = 1, "1er vol", rmin & "e vol" ) & IF ( rmin = 8, " et +", "" ) & ") à " & FORMAT ( dmax, "0.0" ) & " min (" & IF ( rmax = 1, "1er vol", rmax & "e vol" ) & IF ( rmax = 8, " et +", "" ) & ")" )
+		displayFolder: Presentation - titres
+		lineageTag: 79e77f25-4bd0-58f7-8dd6-985937acc2b4
+
+	measure 'T heure' =
+			VAR tot = [Nb vols operes]
+			VAR moy = [Taux retard 15 min]
+			VAR h =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_time_slot[hour_key] ), "@t", [Taux retard 15 min], "@n", [Nb vols operes] ),
+			        [@n] >= 0.01 * tot && NOT ISBLANK ( [@t] ) )
+			VAR mieux = TOPN ( 1, h, [@t], ASC )
+			VAR pire = TOPN ( 1, h, [@t], DESC )
+			VAR hb = MAXX ( mieux, dim_time_slot[hour_key] )
+			VAR hw = MAXX ( pire, dim_time_slot[hour_key] )
+			VAR tb = MAXX ( mieux, [@t] )
+			VAR tw = MAXX ( pire, [@t] )
+			RETURN
+			    IF ( ISEMPTY ( h ), "Sélection trop restreinte pour conclure", "De " & FORMAT ( tb, "0 %" ) & " de retards à " & hb & "h à "
+			        & FORMAT ( tw, "0 %" ) & " à " & hw & "h" )
+		displayFolder: Presentation - titres
+		lineageTag: 2739a449-d9b6-57e4-98ba-70ddb60d6698
+
+	measure 'T matrice' =
+			VAR tot = [Nb vols operes]
+			VAR c =
+			    FILTER (
+			        ADDCOLUMNS ( CROSSJOIN ( VALUES ( dim_date[jour_semaine] ), VALUES ( dim_time_slot[hour_key] ) ),
+			            "@t", [Taux retard 15 min], "@n", [Nb vols operes] ),
+			        [@n] >= 0.002 * tot && NOT ISBLANK ( [@t] ) )
+			VAR mieux = TOPN ( 1, c, [@t], ASC )
+			VAR pire = TOPN ( 1, c, [@t], DESC )
+			RETURN
+			    IF ( ISEMPTY ( c ), "Sélection trop restreinte pour conclure", "Pire créneau : " & MAXX ( pire, dim_date[jour_semaine] ) & " " & MAXX ( pire, dim_time_slot[hour_key] )
+			        & "h, " & FORMAT ( MAXX ( pire, [@t] ), "0 %" ) & " de vols en retard" )
+		displayFolder: Presentation - titres
+		lineageTag: 8a0d1c6e-b6d6-51ea-9a35-37b61f375fe7
+
+	measure 'T type jour' =
+			VAR s = CALCULATE ( [Taux retard 15 min], dim_date[type_jour] = "Semaine" )
+			VAR w = CALCULATE ( [Taux retard 15 min], dim_date[type_jour] = "Week-end" )
+			VAR f = CALCULATE ( [Taux retard 15 min], dim_date[type_jour] = "Jour férié" )
+			RETURN
+			    "Semaine " & IF ( ISBLANK ( s ), "n.d.", FORMAT ( s, "0.0 %" ) )
+			        & " | week-end " & IF ( ISBLANK ( w ), "n.d.", FORMAT ( w, "0.0 %" ) )
+			        & " | jours fériés " & IF ( ISBLANK ( f ), "n.d.", FORMAT ( f, "0.0 %" ) )
+		displayFolder: Presentation - titres
+		lineageTag: 2e63e00a-e958-5cec-819c-48464690a3f3
+
+	measure 'T nuage' =
+			VAR tot = [Nb vols]
+			VAR t =
+			    FILTER ( ADDCOLUMNS ( VALUES ( dim_airport[iata_code] ), "@x", [Nb vols], "@y", [Taux retard 15 min] ),
+			        [@x] >= 0.002 * tot && NOT ISBLANK ( [@y] ) )
+			VAR mx = AVERAGEX ( t, [@x] )
+			VAR my = AVERAGEX ( t, [@y] )
+			VAR r =
+			    DIVIDE ( SUMX ( t, ( [@x] - mx ) * ( [@y] - my ) ),
+			        SQRT ( SUMX ( t, ( [@x] - mx ) ^ 2 ) ) * SQRT ( SUMX ( t, ( [@y] - my ) ^ 2 ) ) )
+			RETURN
+			    IF ( COUNTROWS ( t ) < 5 || ISBLANK ( r ), "Sélection trop restreinte pour conclure",
+			        "Corrélation volume / retard : r = " & FORMAT ( r, "0.00" ) & " ("
+			            & IF ( ABS ( r ) < 0.3, "faible", IF ( ABS ( r ) < 0.6, "modérée", "forte" ) ) & ", "
+			            & COUNTROWS ( t ) & " aéroports)" )
+		displayFolder: Presentation - titres
+		lineageTag: 423ba13d-e02f-5bcd-8a0b-8eb675efd7cd
+
+	measure 'D1 constat' =
+			VAR moyr = [Retard moyen arrivee (min)]
+			VAR rk =
+			    FILTER (
+			        ADDCOLUMNS ( GENERATESERIES ( 1, 8, 1 ),
+			            "@r", VAR v = [Value] RETURN CALCULATE ( [Retard moyen arrivee (min)], fact_flights[rang_vol_jour] = v ) ),
+			        NOT ISBLANK ( [@r] ) )
+			VAR rmin = MINX ( rk, [Value] )
+			VAR rmax = MAXX ( rk, [Value] )
+			VAR dmin = MAXX ( FILTER ( rk, [Value] = rmin ), [@r] )
+			VAR dmax = MAXX ( FILTER ( rk, [Value] = rmax ), [@r] )
+			RETURN
+			    IF ( ISEMPTY ( rk ), "Sélection trop restreinte pour conclure", "L'avion précédent cause " & FORMAT ( [Part retard - Avion precedent], "0 %" )
+			        & " des minutes de retard ; retard moyen " & FORMAT ( dmin, "0.0" ) & " min au 1er vol de l'avion, "
+			        & FORMAT ( dmax, "0.0" ) & " min au " & IF ( rmax = 1, "1er vol", rmax & "e vol" ) & IF ( rmax = 8, " et +", "" ) )
+		displayFolder: Decisions
+		lineageTag: bec39df4-d57a-5d33-9d42-93e4b60a9225
+
+	measure 'D1 impact' =
+			FORMAT ( 0.2 * [Min retard - Avion precedent], "#,0" ) & " minutes de retard évitées sur l'année, soit "
+			    & FORMAT ( DIVIDE ( 0.2 * [Min retard - Avion precedent], [Nb vols operes] ), "0.0" ) & " min par vol opéré"
+		displayFolder: Decisions
+		lineageTag: 5fcd4fc3-a858-5366-852e-37c5365c77e0
+
+	measure 'D2 constat' =
+			VAR tot = [Nb vols operes]
+			VAR moy = [Taux retard 15 min]
+			VAR h =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_time_slot[hour_key] ), "@t", [Taux retard 15 min], "@n", [Nb vols operes] ),
+			        [@n] >= 0.01 * tot && NOT ISBLANK ( [@t] ) )
+			VAR mieux = TOPN ( 1, h, [@t], ASC )
+			VAR pire = TOPN ( 1, h, [@t], DESC )
+			VAR hb = MAXX ( mieux, dim_time_slot[hour_key] )
+			VAR hw = MAXX ( pire, dim_time_slot[hour_key] )
+			VAR tb = MAXX ( mieux, [@t] )
+			VAR tw = MAXX ( pire, [@t] )
+			RETURN
+			    IF ( ISEMPTY ( h ), "Sélection trop restreinte pour conclure", FORMAT ( tb, "0 %" ) & " des vols programmés à " & hb & "h arrivent en retard, contre "
+			        & FORMAT ( tw, "0 %" ) & " pour ceux de " & hw & "h" )
+		displayFolder: Decisions
+		lineageTag: 73b4c23b-451a-5b9b-922e-26a3fe7b644e
+
+	measure 'D2 impact' =
+			VAR tot = [Nb vols operes]
+			VAR moy = [Taux retard 15 min]
+			VAR h =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_time_slot[hour_key] ), "@t", [Taux retard 15 min], "@n", [Nb vols operes] ),
+			        [@n] >= 0.01 * tot && NOT ISBLANK ( [@t] ) )
+			VAR mieux = TOPN ( 1, h, [@t], ASC )
+			VAR pire = TOPN ( 1, h, [@t], DESC )
+			VAR hb = MAXX ( mieux, dim_time_slot[hour_key] )
+			VAR hw = MAXX ( pire, dim_time_slot[hour_key] )
+			VAR tb = MAXX ( mieux, [@t] )
+			VAR tw = MAXX ( pire, [@t] )
+			RETURN
+			    IF ( ISEMPTY ( h ), "Sélection trop restreinte pour conclure", FORMAT ( ( tw - tb ) * 1000, "#,0" ) & " retards évités pour 1 000 vols déplacés de "
+			        & hw & "h à " & hb & "h (" & FORMAT ( ( tw - tb ) * 100, "0" ) & " points de risque en moins par vol)" )
+		displayFolder: Decisions
+		lineageTag: 7cbb220b-f623-5d2d-bcba-0d7ad201ebb3
+
+	measure 'D3 constat' =
+			VAR moy = [Taux retard 15 min]
+			VAR c =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_airline[airline_name] ), "@t", [Taux retard 15 min], "@n", [Nb vols operes] ),
+			        [@n] > 0 && NOT ISBLANK ( [@t] ) )
+			VAR pire = TOPN ( 1, c, [@t], DESC )
+			VAR mieux = TOPN ( 1, c, [@t], ASC )
+			RETURN
+			    IF ( ISEMPTY ( c ), "Sélection trop restreinte pour conclure", MAXX ( pire, dim_airline[airline_name] ) & " : " & FORMAT ( MAXX ( pire, [@t] ), "0.0 %" )
+			        & " de vols en retard, contre " & FORMAT ( moy, "0.0 %" ) & " toutes compagnies confondues" )
+		displayFolder: Decisions
+		lineageTag: e1224feb-57e7-5a67-8737-7194182c3dc5
+
+	measure 'D3 impact' =
+			VAR moy = [Taux retard 15 min]
+			VAR c =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_airline[airline_name] ), "@t", [Taux retard 15 min], "@n", [Nb vols operes] ),
+			        [@n] > 0 && NOT ISBLANK ( [@t] ) )
+			VAR pire = TOPN ( 1, c, [@t], DESC )
+			VAR mieux = TOPN ( 1, c, [@t], ASC )
+			RETURN
+			    IF ( ISEMPTY ( c ), "Sélection trop restreinte pour conclure", FORMAT ( ( MAXX ( pire, [@t] ) - moy ) * MAXX ( pire, [@n] ), "#,0" )
+			        & " vols en retard en moins par an (sur " & FORMAT ( MAXX ( pire, [@n] ), "#,0" ) & " vols opérés)" )
+		displayFolder: Decisions
+		lineageTag: d11558d1-c552-5e44-8658-16a5112f1f38
+
+	measure 'D4 constat' =
+			VAR moyx = [Taxi out moyen (min)]
+			VAR a =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_airport[iata_code] ),
+			            "@r", [Rang aeroport (volume)], "@t", [Taux retard 15 min], "@x", [Taxi out moyen (min)],
+			            "@c", CALCULATE ( COUNT ( fact_flights[taxi_out] ) ), "@v", CALCULATE ( MAX ( dim_airport[city] ) ) ),
+			        [@r] <= 15 && NOT ISBLANK ( [@t] ) )
+			VAR tx = TOPN ( 1, a, [@x], DESC )
+			VAR tw = TOPN ( 1, a, [@t], DESC )
+			VAR tb = TOPN ( 1, a, [@t], ASC )
+			RETURN
+			    IF ( ISEMPTY ( a ), "Sélection trop restreinte pour conclure", MAXX ( tx, dim_airport[iata_code] ) & " (" & MAXX ( tx, [@v] ) & ") : roulage au départ de "
+			        & FORMAT ( MAXX ( tx, [@x] ), "0.0" ) & " min en moyenne, contre " & FORMAT ( moyx, "0.0" ) & " min tous aéroports confondus" )
+		displayFolder: Decisions
+		lineageTag: 355b46f7-7ef6-55d1-ba03-62fec3b88828
+
+	measure 'D4 impact' =
+			VAR moyx = [Taxi out moyen (min)]
+			VAR a =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_airport[iata_code] ),
+			            "@r", [Rang aeroport (volume)], "@t", [Taux retard 15 min], "@x", [Taxi out moyen (min)],
+			            "@c", CALCULATE ( COUNT ( fact_flights[taxi_out] ) ), "@v", CALCULATE ( MAX ( dim_airport[city] ) ) ),
+			        [@r] <= 15 && NOT ISBLANK ( [@t] ) )
+			VAR tx = TOPN ( 1, a, [@x], DESC )
+			VAR tw = TOPN ( 1, a, [@t], DESC )
+			VAR tb = TOPN ( 1, a, [@t], ASC )
+			RETURN
+			    IF ( ISEMPTY ( a ), "Sélection trop restreinte pour conclure", FORMAT ( MAXX ( tx, [@c] ), "#,0" ) & " minutes de roulage économisées par an pour 1 min gagnée par départ ("
+			        & FORMAT ( MAXX ( tx, [@c] ) / 60, "#,0" ) & " heures)" )
+		displayFolder: Decisions
+		lineageTag: 5b3822a5-7453-5c20-a301-dfb5f771d066
+
+	measure 'Vols a l''heure' = [Nb vols operes] - [Nb vols retard 15 min]
+		formatString: #,0
+		displayFolder: Presentation
+		lineageTag: f2414970-d324-5f65-9664-6f103290580d
+
+	measure 'Nb vols deroutes' = CALCULATE ( [Nb vols], fact_flights[is_diverted] = TRUE () )
+		formatString: #,0
+		displayFolder: Presentation
+		lineageTag: d655483b-1f9e-5d16-a366-fb2b6f0fcd7f
+
+	measure 'Min retard par vol opere (total)' = DIVIDE ( [Min retard - Total causes], [Nb vols operes] )
+		formatString: 0.0
+		displayFolder: Presentation
+		lineageTag: 72ff90a8-ee67-5849-bcfe-01d2c3f4b094
+
+	measure 'Nb compagnies' = DISTINCTCOUNT ( fact_flights[airline_key] )
+		formatString: #,0
+		displayFolder: Presentation
+		lineageTag: 1fa0628d-f836-58d7-aab5-b3e951841f10
+
+	measure 'Nb aeroports depart' = DISTINCTCOUNT ( fact_flights[origin_airport_key] )
+		formatString: #,0
+		displayFolder: Presentation
+		lineageTag: 56b0ebdb-c568-56aa-bf6f-6f3170264e3e
+
+	measure Perimetre = FORMAT ( [Nb vols], "#,0" ) & " vols  |  " & [Nb compagnies] & " compagnies  |  " & [Nb aeroports depart] & " aéroports de départ  |  année 2015"
+		displayFolder: Presentation
+		lineageTag: 0c6adc1b-4299-5e15-b05e-fc940ad59143
+
+	measure 'Conclusion accueil' =
+			"1 vol opéré sur " & FORMAT ( DIVIDE ( 1, [Taux retard 15 min] ), "0" ) & " arrive avec au moins 15 min de retard ; "
+			    & FORMAT ( [Taux annulation], "0.0 %" ) & " des vols sont annulés"
+		displayFolder: Conclusions
+		lineageTag: 22e6bbbf-a3bd-5fab-8cba-024f3b5825cd
+
+	measure 'Conclusion p6' =
+			FORMAT ( [Part retard - Avion precedent] + [Part retard - Compagnie], "0 %" )
+			    & " des minutes de retard viennent de l'avion précédent ou de la compagnie : les 4 leviers ciblent l'exploitation"
+		displayFolder: Conclusions
+		lineageTag: 3d3cb7bb-df91-54c8-bc9a-98cc361f5a13
+
+	measure 'T repartition' =
+			"À l'heure " & FORMAT ( DIVIDE ( [Vols a l'heure], [Nb vols] ), "0 %" ) & " | en retard "
+			    & FORMAT ( DIVIDE ( [Nb vols retard 15 min], [Nb vols] ), "0 %" ) & " | annulés "
+			    & FORMAT ( [Taux annulation], "0.0 %" )
+		displayFolder: Presentation - titres
+		lineageTag: 5d1e7c30-08c1-53fa-837e-343cafca82fd
+
+	measure 'T min par vol' = "Toutes causes : " & FORMAT ( [Min retard par vol opere (total)], "0.0" ) & " min de retard par vol opéré"
+		displayFolder: Presentation - titres
+		lineageTag: d5e2228d-a136-56c4-b5ee-02176af5811a
+
+	measure 'T top15 retard' =
+			VAR moyx = [Taxi out moyen (min)]
+			VAR a =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_airport[iata_code] ),
+			            "@r", [Rang aeroport (volume)], "@t", [Taux retard 15 min], "@x", [Taxi out moyen (min)],
+			            "@c", CALCULATE ( COUNT ( fact_flights[taxi_out] ) ), "@v", CALCULATE ( MAX ( dim_airport[city] ) ) ),
+			        [@r] <= 15 && NOT ISBLANK ( [@t] ) )
+			VAR tx = TOPN ( 1, a, [@x], DESC )
+			VAR tw = TOPN ( 1, a, [@t], DESC )
+			VAR tb = TOPN ( 1, a, [@t], ASC )
+			RETURN
+			    IF ( ISEMPTY ( a ), "Sélection trop restreinte pour conclure", "De " & FORMAT ( MAXX ( tb, [@t] ), "0 %" ) & " (" & MAXX ( tb, dim_airport[iata_code] ) & ") à "
+			        & FORMAT ( MAXX ( tw, [@t] ), "0 %" ) & " (" & MAXX ( tw, dim_airport[iata_code] ) & ") de retards" )
+		displayFolder: Presentation - titres
+		lineageTag: ae0ef2f3-8190-505b-b814-554020d2ee35
+
+	measure 'T top15 roulage' =
+			VAR moyx = [Taxi out moyen (min)]
+			VAR a =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_airport[iata_code] ),
+			            "@r", [Rang aeroport (volume)], "@t", [Taux retard 15 min], "@x", [Taxi out moyen (min)],
+			            "@c", CALCULATE ( COUNT ( fact_flights[taxi_out] ) ), "@v", CALCULATE ( MAX ( dim_airport[city] ) ) ),
+			        [@r] <= 15 && NOT ISBLANK ( [@t] ) )
+			VAR tx = TOPN ( 1, a, [@x], DESC )
+			VAR tw = TOPN ( 1, a, [@t], DESC )
+			VAR tb = TOPN ( 1, a, [@t], ASC )
+			RETURN
+			    IF ( ISEMPTY ( a ), "Sélection trop restreinte pour conclure", MAXX ( tx, dim_airport[iata_code] ) & " (" & MAXX ( tx, [@v] ) & ") : roulage le plus long, "
+			        & FORMAT ( MAXX ( tx, [@x] ), "0.0" ) & " min" )
+		displayFolder: Presentation - titres
+		lineageTag: c8cdef30-3e9f-5dd9-a075-f85269be0f5d
+
+	measure 'D1 decision' =
+			VAR moyr = [Retard moyen arrivee (min)]
+			VAR rk =
+			    FILTER (
+			        ADDCOLUMNS ( GENERATESERIES ( 1, 8, 1 ),
+			            "@r", VAR v = [Value] RETURN CALCULATE ( [Retard moyen arrivee (min)], fact_flights[rang_vol_jour] = v ) ),
+			        NOT ISBLANK ( [@r] ) )
+			VAR rmin = MINX ( rk, [Value] )
+			VAR rmax = MAXX ( rk, [Value] )
+			VAR dmin = MAXX ( FILTER ( rk, [Value] = rmin ), [@r] )
+			VAR dmax = MAXX ( FILTER ( rk, [Value] = rmax ), [@r] )
+			VAR k = MINX ( FILTER ( rk, [@r] > moyr ), [Value] )
+			RETURN
+			    "Ajouter du temps de battement au sol sur les rotations chargées"
+			        & IF ( ISBLANK ( k ), "", ", à partir du " & IF ( k = 1, "1er vol", k & "e vol" ) & IF ( k = 8, " et +", "" ) & " de la journée (retard au-dessus de la moyenne)" )
+		displayFolder: Decisions
+		lineageTag: 64f6fb11-bc30-5f2a-88fb-64d419aab69d
+
+	measure 'D2 decision' =
+			VAR tot = [Nb vols operes]
+			VAR moy = [Taux retard 15 min]
+			VAR h =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_time_slot[hour_key] ), "@t", [Taux retard 15 min], "@n", [Nb vols operes] ),
+			        [@n] >= 0.01 * tot && NOT ISBLANK ( [@t] ) )
+			VAR mieux = TOPN ( 1, h, [@t], ASC )
+			VAR pire = TOPN ( 1, h, [@t], DESC )
+			VAR hb = MAXX ( mieux, dim_time_slot[hour_key] )
+			VAR hw = MAXX ( pire, dim_time_slot[hour_key] )
+			VAR tb = MAXX ( mieux, [@t] )
+			VAR tw = MAXX ( pire, [@t] )
+			VAR h1 = MINX ( FILTER ( h, [@t] > moy ), dim_time_slot[hour_key] )
+			RETURN
+			    IF ( ISEMPTY ( h ), "Sélection trop restreinte pour conclure", "Programmer en priorité les vols en correspondance et à forte valeur avant " & h1
+			        & "h, heure à partir de laquelle le taux de retard dépasse la moyenne (" & FORMAT ( moy, "0.0 %" ) & ")" )
+		displayFolder: Decisions
+		lineageTag: 5560976b-25a0-5ca9-baf4-6f29cb47e569
+
+	measure 'D3 decision' =
+			VAR moy = [Taux retard 15 min]
+			VAR c =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_airline[airline_name] ), "@t", [Taux retard 15 min], "@n", [Nb vols operes] ),
+			        [@n] > 0 && NOT ISBLANK ( [@t] ) )
+			VAR pire = TOPN ( 1, c, [@t], DESC )
+			VAR mieux = TOPN ( 1, c, [@t], ASC )
+			RETURN
+			    IF ( ISEMPTY ( c ), "Sélection trop restreinte pour conclure", "Fixer à " & MAXX ( pire, dim_airline[airline_name] )
+			        & " un objectif de ponctualité égal à la moyenne du marché, suivi chaque mois" )
+		displayFolder: Decisions
+		lineageTag: 10c08ec9-f584-5575-9f20-f5c4ee7aad84
+
+	measure 'D4 decision' =
+			VAR moyx = [Taxi out moyen (min)]
+			VAR a =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( dim_airport[iata_code] ),
+			            "@r", [Rang aeroport (volume)], "@t", [Taux retard 15 min], "@x", [Taxi out moyen (min)],
+			            "@c", CALCULATE ( COUNT ( fact_flights[taxi_out] ) ), "@v", CALCULATE ( MAX ( dim_airport[city] ) ) ),
+			        [@r] <= 15 && NOT ISBLANK ( [@t] ) )
+			VAR tx = TOPN ( 1, a, [@x], DESC )
+			VAR tw = TOPN ( 1, a, [@t], DESC )
+			VAR tb = TOPN ( 1, a, [@t], ASC )
+			RETURN
+			    IF ( ISEMPTY ( a ), "Sélection trop restreinte pour conclure", "Plan de fluidification du roulage à " & MAXX ( tx, dim_airport[iata_code] )
+			        & " : séquencement des départs et créneaux de repoussage" )
+		displayFolder: Decisions
+		lineageTag: 38e9d7bd-4eb7-5b72-9494-fc6faea93aef
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c90b8bfb-73f9-58be-b464-5fb0e6d6f36f
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column airline_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 65df7b3a-4fa6-56b9-ba7f-04929db3c2b4
+		summarizeBy: none
+		sourceColumn: airline_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_airport_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d170520d-6285-53b2-aa9d-49f6033bd67e
+		summarizeBy: none
+		sourceColumn: origin_airport_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination_airport_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cad41eba-2d3e-531c-aeaa-e70036d902d3
+		summarizeBy: none
+		sourceColumn: destination_airport_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduled_hour_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cccc99c1-1eba-5b0b-a59c-8057c60cc575
+		summarizeBy: none
+		sourceColumn: scheduled_hour_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column tail_number
+		dataType: string
+		lineageTag: 60652f72-e9b2-56e8-8265-ebecaa10d257
+		summarizeBy: none
+		sourceColumn: tail_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column departure_delay
+		dataType: int64
+		formatString: 0
+		lineageTag: f73700f1-02e5-56f5-8b65-dc9a26c7cae2
+		summarizeBy: sum
+		sourceColumn: departure_delay
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrival_delay
+		dataType: int64
+		formatString: 0
+		lineageTag: 8137e170-7601-51e8-94f2-ff2f53259cdc
+		summarizeBy: sum
+		sourceColumn: arrival_delay
+
+		annotation SummarizationSetBy = Automatic
+
+	column distance
+		dataType: int64
+		formatString: 0
+		lineageTag: 72ad85ae-76ec-5dd9-a7c2-81a46ba8ced7
+		summarizeBy: sum
+		sourceColumn: distance
+
+		annotation SummarizationSetBy = Automatic
+
+	column taxi_out
+		dataType: int64
+		formatString: 0
+		lineageTag: a32bae53-f0ff-5bab-9a69-b13a657e7578
+		summarizeBy: sum
+		sourceColumn: taxi_out
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_delayed_15
+		dataType: boolean
+		lineageTag: 0d9e76a9-5443-5904-a433-41075cf8fda8
+		summarizeBy: none
+		sourceColumn: is_delayed_15
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_cancelled
+		dataType: boolean
+		lineageTag: f93a7829-446e-528a-968f-40cd4999cc74
+		summarizeBy: none
+		sourceColumn: is_cancelled
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_diverted
+		dataType: boolean
+		lineageTag: 457cbd22-19d8-5043-9a71-ea201d99e649
+		summarizeBy: none
+		sourceColumn: is_diverted
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancellation_reason
+		dataType: string
+		lineageTag: f30ffee8-1442-5aca-9781-66e83d3341af
+		summarizeBy: none
+		sourceColumn: cancellation_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column air_system_delay
+		dataType: int64
+		formatString: 0
+		lineageTag: 17378c57-af24-5fd4-9322-587a0def8c70
+		summarizeBy: sum
+		sourceColumn: air_system_delay
+
+		annotation SummarizationSetBy = Automatic
+
+	column security_delay
+		dataType: int64
+		formatString: 0
+		lineageTag: c13e8c3e-19c9-5dbb-86af-fe883aa778d8
+		summarizeBy: sum
+		sourceColumn: security_delay
+
+		annotation SummarizationSetBy = Automatic
+
+	column airline_delay
+		dataType: int64
+		formatString: 0
+		lineageTag: d27778fd-65ca-55bc-8301-2065fd17f09b
+		summarizeBy: sum
+		sourceColumn: airline_delay
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_aircraft_delay
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b4f95b8-5649-56b1-8859-9fe895d46fc3
+		summarizeBy: sum
+		sourceColumn: late_aircraft_delay
+
+		annotation SummarizationSetBy = Automatic
+
+	column weather_delay
+		dataType: int64
+		formatString: 0
+		lineageTag: 87c3d98e-e269-5118-bb2d-5fe46d3892ea
+		summarizeBy: sum
+		sourceColumn: weather_delay
+
+		annotation SummarizationSetBy = Automatic
+
+	column rang_vol_jour
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d9b13b1-3954-5cbe-9219-e3434d03a8f6
+		summarizeBy: none
+		sourceColumn: rang_vol_jour
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_flights = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "FlightsDW", [Query = "SELECT date_key, airline_key, origin_airport_key, destination_airport_key, scheduled_hour_key, tail_number, departure_delay, arrival_delay, distance, taxi_out, is_delayed_15, is_cancelled, is_diverted, cancellation_reason, air_system_delay, security_delay, airline_delay, late_aircraft_delay, weather_delay, CASE WHEN tail_number IS NULL OR is_cancelled = 1 THEN NULL WHEN rn > 8 THEN 8 ELSE rn END AS rang_vol_jour FROM ( SELECT f.*, ROW_NUMBER() OVER ( PARTITION BY f.tail_number, f.date_key, f.is_cancelled ORDER BY f.scheduled_departure, f.flight_key ) AS rn FROM dbo.fact_flights AS f ) AS x"])
+				in
+				    Source
+

@@ -1,0 +1,28 @@
+table Cause
+	lineageTag: 93b84ae3-c1b5-5297-a92b-0d3c94e09a56
+
+	column Cause
+		dataType: string
+		lineageTag: b7a01e3c-fc8f-56f6-a20b-519794242a33
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Cause]
+		sortByColumn: Ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordre
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c8fbcd05-e886-5561-9e9f-e9481516bdeb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ordre]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cause = calculated
+		mode: import
+		source = DATATABLE ( "Cause", STRING, "Ordre", INTEGER, { { "Système aérien", 1 }, { "Sécurité", 2 }, { "Compagnie", 3 }, { "Avion précédent", 4 }, { "Météo", 5 } } )
+

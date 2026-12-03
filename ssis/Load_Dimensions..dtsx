@@ -1,0 +1,1132 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/7/2026 9:46:55 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="EYA"
+  DTS:CreatorName="EYA\eyajm"
+  DTS:DTSID="{C19EC905-257A-4B81-AC47-E01B3AE393CF}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Load_Dimensions"
+  DTS:PackageType="5"
+  DTS:VersionBuild="26"
+  DTS:VersionGUID="{12C5F1C1-8F01-47ED-A29C-1D26FB8094B1}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Ajouter colonnes jours fériés"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{466c6f59-9b53-4edd-ab60-1b369a825183}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Ajouter colonnes jours fériés"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B51AFD8-8D1E-4B04-913C-9C964B64C437}"
+          SQLTask:SqlStatementSource="IF COL_LENGTH('dbo.dim_date','is_holiday') IS NULL&#xA;    ALTER TABLE dbo.dim_date ADD is_holiday bit NOT NULL DEFAULT 0,&#xA;                                 holiday_name varchar(40) NULL;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Charger dim_airline"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{8312B71D-A3C5-40F0-BB2C-A09992F7DB29}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Charger dim_airline"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B51AFD8-8D1E-4B04-913C-9C964B64C437}"
+          SQLTask:SqlStatementSource="INSERT INTO dbo.dim_airline (iata_code, airline_name)&#xA;SELECT LTRIM(RTRIM(s.IATA_CODE)),&#xA;       LTRIM(RTRIM(REPLACE(s.AIRLINE, CHAR(13), '')))&#xA;FROM dbo.stg_airlines s&#xA;WHERE NOT EXISTS (SELECT 1 FROM dbo.dim_airline d&#xA;                  WHERE d.iata_code = LTRIM(RTRIM(s.IATA_CODE)));" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Charger dim_airport"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{9BB15A7F-BFA1-4AFD-A139-174E67EAA4CE}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Charger dim_airport"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Charger dim_airport\Conversion de données"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversion de données;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Conversion de données"
+              name="Conversion de données"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Charger dim_airport\Conversion de données.Inputs[Entrée de conversion de données]"
+                  name="Entrée de conversion de données">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Charger dim_airport\Conversion de données.Inputs[Entrée de conversion de données].Columns[IATA_CODE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="IATA_CODE"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[IATA_CODE]" />
+                    <inputColumn
+                      refId="Package\Charger dim_airport\Conversion de données.Inputs[Entrée de conversion de données].Columns[CITY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="CITY"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CITY]" />
+                    <inputColumn
+                      refId="Package\Charger dim_airport\Conversion de données.Inputs[Entrée de conversion de données].Columns[STATE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="STATE"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[STATE]" />
+                    <inputColumn
+                      refId="Package\Charger dim_airport\Conversion de données.Inputs[Entrée de conversion de données].Columns[COUNTRY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="COUNTRY"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[COUNTRY]" />
+                    <inputColumn
+                      refId="Package\Charger dim_airport\Conversion de données.Inputs[Entrée de conversion de données].Columns[AIRPORT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="AIRPORT"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[AIRPORT]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie de conversion de données]"
+                  exclusionGroup="1"
+                  name="Sortie de conversion de données"
+                  synchronousInputId="Package\Charger dim_airport\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie de conversion de données].Columns[IATA_CODE_CONVERTED]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="10"
+                      lineageId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie de conversion de données].Columns[IATA_CODE_CONVERTED]"
+                      name="IATA_CODE_CONVERTED"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[IATA_CODE]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of CITY]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of CITY]"
+                      name="Copy of CITY"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CITY]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of STATE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="10"
+                      lineageId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of STATE]"
+                      name="Copy of STATE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[STATE]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of COUNTRY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="10"
+                      lineageId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of COUNTRY]"
+                      name="Copy of COUNTRY"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[COUNTRY]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie de conversion de données].Columns[AIRPORT_CONVERTED]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="200"
+                      lineageId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie de conversion de données].Columns[AIRPORT_CONVERTED]"
+                      name="AIRPORT_CONVERTED"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[AIRPORT]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie d'erreur de conversion de données]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de conversion de données"
+                  synchronousInputId="Package\Charger dim_airport\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Charger dim_airport\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[dim_airport]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Charger dim_airport\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{7B51AFD8-8D1E-4B04-913C-9C964B64C437}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_FlightsDW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[IATA_CODE_CONVERTED]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="IATA_CODE_CONVERTED"
+                      externalMetadataColumnId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[iata_code]"
+                      lineageId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie de conversion de données].Columns[IATA_CODE_CONVERTED]" />
+                    <inputColumn
+                      refId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[LATITUDE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="LATITUDE"
+                      externalMetadataColumnId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[latitude]"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[LATITUDE]" />
+                    <inputColumn
+                      refId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[LONGITUDE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="LONGITUDE"
+                      externalMetadataColumnId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[longitude]"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[LONGITUDE]" />
+                    <inputColumn
+                      refId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Copy of CITY]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Copy of CITY"
+                      externalMetadataColumnId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[city]"
+                      lineageId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of CITY]" />
+                    <inputColumn
+                      refId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Copy of STATE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Copy of STATE"
+                      externalMetadataColumnId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[state]"
+                      lineageId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of STATE]" />
+                    <inputColumn
+                      refId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Copy of COUNTRY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="Copy of COUNTRY"
+                      externalMetadataColumnId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[country]"
+                      lineageId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copy of COUNTRY]" />
+                    <inputColumn
+                      refId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[AIRPORT_CONVERTED]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="AIRPORT_CONVERTED"
+                      externalMetadataColumnId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[airport_name]"
+                      lineageId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie de conversion de données].Columns[AIRPORT_CONVERTED]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[iata_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="iata_code" />
+                    <externalMetadataColumn
+                      refId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[airport_key]"
+                      dataType="i4"
+                      name="airport_key" />
+                    <externalMetadataColumn
+                      refId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[airport_name]"
+                      dataType="wstr"
+                      length="200"
+                      name="airport_name" />
+                    <externalMetadataColumn
+                      refId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[city]"
+                      dataType="wstr"
+                      length="100"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[state]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="state" />
+                    <externalMetadataColumn
+                      refId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[country]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="country" />
+                    <externalMetadataColumn
+                      refId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[latitude]"
+                      dataType="numeric"
+                      name="latitude"
+                      precision="9"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[longitude]"
+                      dataType="numeric"
+                      name="longitude"
+                      precision="9"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Charger dim_airport\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Charger dim_airport\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Charger dim_airport\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Charger dim_airport\Source OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Source OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[stg_airports]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT s.IATA_CODE, s.AIRPORT, s.CITY, s.STATE, s.COUNTRY, s.LATITUDE, s.LONGITUDE
+FROM dbo.stg_airports s
+WHERE NOT EXISTS (SELECT 1
+                  FROM dbo.dim_airport d
+                  WHERE d.iata_code = LTRIM(RTRIM(s.IATA_CODE)));</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Charger dim_airport\Source OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{7B51AFD8-8D1E-4B04-913C-9C964B64C437}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_FlightsDW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[IATA_CODE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[IATA_CODE]"
+                      length="50"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[IATA_CODE]"
+                      name="IATA_CODE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[AIRPORT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[AIRPORT]"
+                      length="200"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[AIRPORT]"
+                      name="AIRPORT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CITY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[CITY]"
+                      length="100"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CITY]"
+                      name="CITY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[STATE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[STATE]"
+                      length="50"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[STATE]"
+                      name="STATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[COUNTRY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[COUNTRY]"
+                      length="50"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[COUNTRY]"
+                      name="COUNTRY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[LATITUDE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[LATITUDE]"
+                      length="50"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[LATITUDE]"
+                      name="LATITUDE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[LONGITUDE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[LONGITUDE]"
+                      length="50"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[LONGITUDE]"
+                      name="LONGITUDE"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[IATA_CODE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="IATA_CODE" />
+                    <externalMetadataColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[AIRPORT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="AIRPORT" />
+                    <externalMetadataColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[CITY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="CITY" />
+                    <externalMetadataColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[STATE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="STATE" />
+                    <externalMetadataColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[COUNTRY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="COUNTRY" />
+                    <externalMetadataColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[LATITUDE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="LATITUDE" />
+                    <externalMetadataColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[LONGITUDE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="LONGITUDE" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[IATA_CODE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[IATA_CODE]"
+                      name="IATA_CODE" />
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[AIRPORT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[AIRPORT]"
+                      name="AIRPORT" />
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[CITY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[CITY]"
+                      name="CITY" />
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[STATE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[STATE]"
+                      name="STATE" />
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[COUNTRY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[COUNTRY]"
+                      name="COUNTRY" />
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[LATITUDE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[LATITUDE]"
+                      name="LATITUDE" />
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[LONGITUDE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[LONGITUDE]"
+                      name="LONGITUDE" />
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Charger dim_airport.Paths[Sortie de conversion de données]"
+              endId="Package\Charger dim_airport\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de conversion de données"
+              startId="Package\Charger dim_airport\Conversion de données.Outputs[Sortie de conversion de données]" />
+            <path
+              refId="Package\Charger dim_airport.Paths[Sortie de source OLE DB]"
+              endId="Package\Charger dim_airport\Conversion de données.Inputs[Entrée de conversion de données]"
+              name="Sortie de source OLE DB"
+              startId="Package\Charger dim_airport\Source OLE DB.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Charger dim_date"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{c160ec94-b24b-4256-86c6-4db6666a4173}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Charger dim_date"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B51AFD8-8D1E-4B04-913C-9C964B64C437}"
+          SQLTask:SqlStatementSource="WITH n AS (&#xA;    SELECT TOP (365) ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) - 1 AS i&#xA;    FROM sys.all_objects a CROSS JOIN sys.all_objects b&#xA;), d AS (SELECT DATEADD(day, i, CAST('2015-01-01' AS date)) AS dt FROM n)&#xA;INSERT INTO dbo.dim_date (date_key, full_date, year_num, quarter_num, month_num,&#xA;                          month_name, day_num, day_of_week, is_weekend)&#xA;SELECT YEAR(dt)*10000 + MONTH(dt)*100 + DAY(dt), dt, YEAR(dt), DATEPART(quarter, dt), MONTH(dt),&#xA;       CHOOSE(MONTH(dt),'janvier','fevrier','mars','avril','mai','juin','juillet',&#xA;                        'aout','septembre','octobre','novembre','decembre'),&#xA;       DAY(dt),&#xA;       (DATEDIFF(day,'19000101',dt) % 7) + 1,&#xA;       CASE WHEN (DATEDIFF(day,'19000101',dt) % 7) + 1 &gt;= 6 THEN 1 ELSE 0 END&#xA;FROM d&#xA;WHERE NOT EXISTS (SELECT 1 FROM dbo.dim_date x&#xA;                  WHERE x.date_key = YEAR(dt)*10000 + MONTH(dt)*100 + DAY(dt));" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Charger dim_time_slot"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{426ec81b-0450-4509-aa12-01bc073c3847}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Charger dim_time_slot"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B51AFD8-8D1E-4B04-913C-9C964B64C437}"
+          SQLTask:SqlStatementSource="INSERT INTO dbo.dim_time_slot (hour_key, day_period)&#xA;SELECT h, CASE WHEN h &lt; 6 THEN 'Nuit' WHEN h &lt; 12 THEN 'Matin'&#xA;               WHEN h &lt; 18 THEN 'Apres-midi' ELSE 'Soir' END&#xA;FROM (SELECT TOP (24) ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) - 1 AS h&#xA;      FROM sys.all_objects) t&#xA;WHERE NOT EXISTS (SELECT 1 FROM dbo.dim_time_slot x WHERE x.hour_key = t.h);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Marquer jours fériés"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{ae04cf4a-5e95-4823-a35f-84fe74971597}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Marquer jours fériés"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B51AFD8-8D1E-4B04-913C-9C964B64C437}"
+          SQLTask:SqlStatementSource="UPDATE dd SET is_holiday = 1, holiday_name = h.nom&#xA;FROM dbo.dim_date dd&#xA;JOIN (VALUES (20150101,'Jour de l''An'), (20150119,'Martin Luther King Day'),&#xA;             (20150216,'Presidents Day'), (20150525,'Memorial Day'),&#xA;             (20150703,'Independence Day (observe)'), (20150907,'Labor Day'),&#xA;             (20151012,'Columbus Day'), (20151111,'Veterans Day'),&#xA;             (20151126,'Thanksgiving'), (20151225,'Noel')) h(k, nom)&#xA;  ON h.k = dd.date_key;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{C131ACA8-CD4C-4F6A-8320-88901C74DA0A}"
+      DTS:From="Package\Charger dim_airline"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\Charger dim_date" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{1ED5331F-C0F9-4B37-BF4A-9EAED00C0DEF}"
+      DTS:From="Package\Charger dim_date"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\Charger dim_time_slot" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{75982302-44E8-4D9E-AFA0-3CC23E7F68F9}"
+      DTS:From="Package\Charger dim_time_slot"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\Ajouter colonnes jours fériés" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{8A5038C0-4E5A-475F-95CF-7E80284E514E}"
+      DTS:From="Package\Ajouter colonnes jours fériés"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 3"
+      DTS:To="Package\Marquer jours fériés" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{D85B2FA2-7508-4AFF-8A62-2E12BA082AFE}"
+      DTS:From="Package\Charger dim_airport"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 4"
+      DTS:To="Package\Charger dim_airline" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\Charger dim_airport"
+          TopLeft="195.833322633473,3.46666664255988" />
+        <NodeLayout
+          Size="243.2,41.6"
+          Id="Package\Charger dim_airline"
+          TopLeft="174.16665715062,74.5333328150378" />
+        <NodeLayout
+          Size="161.6,41.6"
+          Id="Package\Charger dim_date"
+          TopLeft="179.166656877432,150.999999656478" />
+        <NodeLayout
+          Size="183.2,41.6"
+          Id="Package\Charger dim_time_slot"
+          TopLeft="153.33332495557,227.466666497919" />
+        <NodeLayout
+          Size="209.6,41.6"
+          Id="Package\Ajouter colonnes jours fériés"
+          TopLeft="142.499992214143,299.60000003616" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Marquer jours fériés"
+          TopLeft="144.99999207755,374.333333556321" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="295.76665715062,116.133332815038">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-35.8000002731879,34.8666668414407"
+              Start="0,0"
+              End="-35.8000002731879,27.3666668414407">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.4333334207204" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.4333334207204"
+                    Point2="0,17.4333334207204"
+                    Point3="-4,17.4333334207204" />
+                  <mssgle:LineSegment
+                    End="-31.8000002731879,17.4333334207204" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-31.8000002731879,17.4333334207204"
+                    Point2="-35.8000002731879,17.4333334207204"
+                    Point3="-35.8000002731879,21.4333334207204" />
+                  <mssgle:LineSegment
+                    End="-35.8000002731879,27.3666668414407" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="259.966656877432,192.599999656478">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-15.0333319218623,34.8666668414407"
+              Start="0,0"
+              End="-15.0333319218623,27.3666668414407">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.4333334207203" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.4333334207203"
+                    Point2="0,17.4333334207203"
+                    Point3="-4,17.4333334207203" />
+                  <mssgle:LineSegment
+                    End="-11.0333319218623,17.4333334207203" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-11.0333319218623,17.4333334207203"
+                    Point2="-15.0333319218623,17.4333334207203"
+                    Point3="-15.0333319218623,21.4333334207203" />
+                  <mssgle:LineSegment
+                    End="-15.0333319218623,27.3666668414407" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="246.116658584857,269.066666497919">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30.5333335382409"
+              Start="0,0"
+              End="0,23.0333335382409">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.0333335382409" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 3]"
+          TopLeft="247.299992214143,341.20000003616">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-17.1000001365939,33.1333335201608"
+              Start="0,0"
+              End="-17.1000001365939,25.6333335201608">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.5666667600804" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.5666667600804"
+                    Point2="0,16.5666667600804"
+                    Point3="-4,16.5666667600804" />
+                  <mssgle:LineSegment
+                    End="-13.1000001365939,16.5666667600804" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-13.1000001365939,16.5666667600804"
+                    Point2="-17.1000001365939,16.5666667600804"
+                    Point3="-17.1000001365939,20.5666667600804" />
+                  <mssgle:LineSegment
+                    End="-17.1000001365939,25.6333335201608" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 4]"
+          TopLeft="281.433322633473,45.0666666425599">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="14.3333345171474,29.4666661724779"
+              Start="0,0"
+              End="14.3333345171474,21.9666661724779">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.7333330862389" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.7333330862389"
+                    Point2="0,14.7333330862389"
+                    Point3="4,14.7333330862389" />
+                  <mssgle:LineSegment
+                    End="10.3333345171474,14.7333330862389" />
+                  <mssgle:CubicBezierSegment
+                    Point1="10.3333345171474,14.7333330862389"
+                    Point2="14.3333345171474,14.7333330862389"
+                    Point3="14.3333345171474,18.7333330862389" />
+                  <mssgle:LineSegment
+                    End="14.3333345171474,21.9666661724779" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Charger dim_airport">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\Charger dim_airport\Source OLE DB"
+          TopLeft="319.16664922817,19.9333331947194" />
+        <NodeLayout
+          Size="188,41.6"
+          Id="Package\Charger dim_airport\Conversion de données"
+          TopLeft="311.666649637952,139.466665702396" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\Charger dim_airport\Destination OLE DB"
+          TopLeft="322.499982379377,255.933331603673" />
+        <EdgeLayout
+          Id="Package\Charger dim_airport.Paths[Sortie de source OLE DB]"
+          TopLeft="395.16664922817,61.5333331947194">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="10.5000004097819,77.9333325076766"
+              Start="0,0"
+              End="10.5000004097819,70.4333325076766">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.9666662538383" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,34.9666662538383"
+                    Point2="0,38.9666662538383"
+                    Point3="4,38.9666662538383" />
+                  <mssgle:LineSegment
+                    End="6.50000040978188,38.9666662538383" />
+                  <mssgle:CubicBezierSegment
+                    Point1="6.50000040978188,38.9666662538383"
+                    Point2="10.5000004097819,38.9666662538383"
+                    Point3="10.5000004097819,42.9666662538383" />
+                  <mssgle:LineSegment
+                    End="10.5000004097819,70.4333325076766" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Charger dim_airport.Paths[Sortie de conversion de données]"
+          TopLeft="406.883316008665,181.066665702396">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,74.8666659012768"
+              Start="0,0"
+              End="0,67.3666659012768">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,67.3666659012768" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Charger dim_airport\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Charger dim_airport\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "accueil",
+    "vue_ensemble",
+    "causes_retards",
+    "effet_domino",
+    "quand_voler",
+    "aeroports",
+    "decisions"
+  ],
+  "activePageName": "accueil"
+}

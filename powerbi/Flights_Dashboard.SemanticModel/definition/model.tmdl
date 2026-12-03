@@ -1,0 +1,23 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["fact_flights", "dim_airline", "dim_airport", "dim_date", "dim_time_slot"]
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+ref table fact_flights
+ref table dim_airline
+ref table dim_airport
+ref table dim_date
+ref table dim_time_slot
+ref table Cause
+
+ref cultureInfo fr-FR
+

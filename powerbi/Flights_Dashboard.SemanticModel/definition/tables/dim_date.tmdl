@@ -1,0 +1,137 @@
+table dim_date
+	lineageTag: 69f3da99-181a-54c8-bb44-5ea8561848db
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9848f4f1-f6e7-52c7-ab38-75011537d626
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: dd/MM/yyyy
+		lineageTag: 0f326cf2-6ab7-53e8-8f65-343ec0967f62
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 90ff2a64-7398-5fdf-bbf1-31b2d3075915
+		summarizeBy: none
+		sourceColumn: year_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 947f5d6e-192f-5dfa-ac42-c45f0909aef8
+		summarizeBy: none
+		sourceColumn: quarter_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: a5099e12-8fd9-5369-8138-57e50b616415
+		summarizeBy: none
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: b7424301-2c74-52a8-81bf-8cc609136294
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_num
+		dataType: int64
+		formatString: 0
+		lineageTag: bba03aa5-a34f-5cb1-be7e-f0792594e184
+		summarizeBy: none
+		sourceColumn: day_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: f1c404c6-bcb6-5557-9409-af20a0f26b5c
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: 73b002bf-8f68-5a00-b41a-fadf09519030
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_holiday
+		dataType: boolean
+		lineageTag: 219ba56c-2a49-51a1-bd15-d01f29405e96
+		summarizeBy: none
+		sourceColumn: is_holiday
+
+		annotation SummarizationSetBy = Automatic
+
+	column holiday_name
+		dataType: string
+		lineageTag: a8e66dc5-fba7-5ea7-b387-93fd9def2be1
+		summarizeBy: none
+		sourceColumn: holiday_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column jour_semaine = SWITCH ( dim_date[day_of_week], 1, "Lun", 2, "Mar", 3, "Mer", 4, "Jeu", 5, "Ven", 6, "Sam", 7, "Dim" )
+		dataType: string
+		lineageTag: 97c8c04b-ea74-58e5-bdc2-6fb2949de29f
+		summarizeBy: none
+		sortByColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_jour_ordre = IF ( dim_date[is_holiday], 3, IF ( dim_date[is_weekend], 2, 1 ) )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d4b6f1c1-5e5f-5057-a44e-48c5db7e1d28
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_jour = IF ( dim_date[is_holiday], "Jour férié", IF ( dim_date[is_weekend], "Week-end", "Semaine" ) )
+		dataType: string
+		lineageTag: 5c55675e-cbd1-53f4-ae58-6b47346afff0
+		summarizeBy: none
+		sortByColumn: type_jour_ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "FlightsDW"),
+				    Donnees = Source{[Schema = "dbo", Item = "dim_date"]}[Data],
+				    Colonnes = Table.SelectColumns(Donnees, {"date_key", "full_date", "year_num", "quarter_num", "month_num", "month_name", "day_num", "day_of_week", "is_weekend", "is_holiday", "holiday_name"})
+				in
+				    Colonnes
+

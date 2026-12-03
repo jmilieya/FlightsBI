@@ -1,0 +1,39 @@
+table dim_airline
+	lineageTag: bf564ff9-77fd-5d7e-bd19-acd6757f6e71
+
+	column airline_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 75157f55-e21c-54e3-a470-4f5d7826d68f
+		summarizeBy: none
+		sourceColumn: airline_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column iata_code
+		dataType: string
+		lineageTag: 37e4cd74-e827-5189-bf21-57b4e09c2c06
+		summarizeBy: none
+		sourceColumn: iata_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column airline_name
+		dataType: string
+		lineageTag: dcb8edd0-b884-58b3-be62-5f2f776c47c9
+		summarizeBy: none
+		sourceColumn: airline_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_airline = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "FlightsDW"),
+				    Donnees = Source{[Schema = "dbo", Item = "dim_airline"]}[Data],
+				    Colonnes = Table.SelectColumns(Donnees, {"airline_key", "iata_code", "airline_name"})
+				in
+				    Colonnes
+

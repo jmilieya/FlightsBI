@@ -1,0 +1,21 @@
+relationship 8ef0517f-ea30-579f-9167-1ad6f5745227
+	fromColumn: fact_flights.date_key
+	toColumn: dim_date.date_key
+
+relationship f9637baf-8741-526c-b0de-d2ad02bf181f
+	fromColumn: fact_flights.airline_key
+	toColumn: dim_airline.airline_key
+
+relationship 4a0f78a2-5cf6-5c53-a67b-7ffb1015f343
+	fromColumn: fact_flights.origin_airport_key
+	toColumn: dim_airport.airport_key
+
+relationship 06f474ba-aca4-5236-9b8f-7f3ffa388887
+	isActive: false
+	fromColumn: fact_flights.destination_airport_key
+	toColumn: dim_airport.airport_key
+
+relationship f1b41f8d-7224-51a2-bb22-5d5110e79e80
+	fromColumn: fact_flights.scheduled_hour_key
+	toColumn: dim_time_slot.hour_key
+

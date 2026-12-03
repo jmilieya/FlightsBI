@@ -1,0 +1,2144 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/6/2026 11:06:25 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="EYA"
+  DTS:CreatorName="EYA\eyajm"
+  DTS:DTSID="{25B5DD39-338C-4DC2-81F0-717855B501D4}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="39"
+  DTS:VersionGUID="{9453ECB5-5CF0-4C2F-9B71-1E817AAA1C72}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[FCM_flights]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{FB9FD292-3A9C-49A7-8E59-24B80C2679A7}"
+      DTS:ObjectName="FCM_flights">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1036"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\ETL\flights\flights.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="YEAR"
+              DTS:DTSID="{0F148581-8D92-4E17-8208-AA1E3094F7C7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="MONTH"
+              DTS:DTSID="{AD3C6BF6-B78D-4942-B9AB-832E495B00F7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DAY"
+              DTS:DTSID="{A2EA4191-ECC0-40E7-9F7D-083811585AC5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DAY_OF_WEEK"
+              DTS:DTSID="{7661C1D6-E627-411E-9D0E-33C7A6F31B9F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AIRLINE"
+              DTS:DTSID="{31707DC6-B7EC-4FB3-BF7B-EB3C668BBF73}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="FLIGHT_NUMBER"
+              DTS:DTSID="{CDFEB390-D835-4352-9B11-14131773D759}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TAIL_NUMBER"
+              DTS:DTSID="{226DB385-ADD4-4B52-9E64-1F4037F1D5F4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ORIGIN_AIRPORT"
+              DTS:DTSID="{D8DD8626-D018-4D14-BD7F-3754E162336D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DESTINATION_AIRPORT"
+              DTS:DTSID="{347B6131-D7C4-4782-9E11-C2ED34CECF16}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SCHEDULED_DEPARTURE"
+              DTS:DTSID="{38BCC089-0D1B-4ED4-935E-1190829CFB01}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DEPARTURE_TIME"
+              DTS:DTSID="{92AC1472-228F-40ED-B053-4ABA12C00333}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DEPARTURE_DELAY"
+              DTS:DTSID="{EB685973-733D-4FDA-8D20-BB44F58A4850}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TAXI_OUT"
+              DTS:DTSID="{CDEFF372-C34C-45D3-8AC8-694CD492950D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="WHEELS_OFF"
+              DTS:DTSID="{AF26FB66-6CAD-4853-9C88-C51C83FB980A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SCHEDULED_TIME"
+              DTS:DTSID="{D66E1532-32A3-4422-B64B-434E185CC608}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ELAPSED_TIME"
+              DTS:DTSID="{B07782AA-B90C-4579-B21C-2922316BF807}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AIR_TIME"
+              DTS:DTSID="{3200B4D0-C9D5-4D0C-B195-0D3CD0960CA1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DISTANCE"
+              DTS:DTSID="{4FF18CCE-5522-48B3-829E-3A05359DD45C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="WHEELS_ON"
+              DTS:DTSID="{5E569912-92BF-4A5E-893C-038E7171BCFE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TAXI_IN"
+              DTS:DTSID="{5F0EF084-F064-4DF6-9BFE-A37ADC9A1D1D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SCHEDULED_ARRIVAL"
+              DTS:DTSID="{EF8317D2-B6CA-40FE-B649-DA874C2318E2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ARRIVAL_TIME"
+              DTS:DTSID="{731846EF-79CD-427D-9262-4681B5F4FF35}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ARRIVAL_DELAY"
+              DTS:DTSID="{7B695B23-A20F-4B97-9AF3-0C0F45BC3644}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DIVERTED"
+              DTS:DTSID="{C6B67B67-1C49-46C5-A3C9-84DDB40CFD46}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CANCELLED"
+              DTS:DTSID="{A28BCFEA-2498-49B4-A50A-BFA2004C220D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CANCELLATION_REASON"
+              DTS:DTSID="{9F0F2F79-8425-44D3-87B1-2AE63363B45D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AIR_SYSTEM_DELAY"
+              DTS:DTSID="{9B1E0BF8-395C-4344-8F3F-061077658295}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SECURITY_DELAY"
+              DTS:DTSID="{2C315E1E-14AB-4C03-8FA0-72C511C76F45}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AIRLINE_DELAY"
+              DTS:DTSID="{1AECF9B6-9457-4C5C-B7AB-7B9B42DE756A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LATE_AIRCRAFT_DELAY"
+              DTS:DTSID="{950DDA54-882B-4177-8FBD-7F741F8DCBBC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="WEATHER_DELAY"
+              DTS:DTSID="{E7533E1C-CC8E-4D97-AF3E-25C0F5594B77}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Charger CSV vers staging"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{CF21F4E6-133A-451F-9A12-55959CBFB3E0}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Charger CSV vers staging"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Charger CSV vers staging\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[stg_flights]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{7B51AFD8-8D1E-4B04-913C-9C964B64C437}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_FlightsDW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[YEAR]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="YEAR"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[YEAR]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[YEAR]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[MONTH]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="MONTH"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[MONTH]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[MONTH]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DAY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DAY"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DAY]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DAY]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DAY_OF_WEEK]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DAY_OF_WEEK"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DAY_OF_WEEK]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DAY_OF_WEEK]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[AIRLINE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="AIRLINE"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[AIRLINE]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[AIRLINE]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[FLIGHT_NUMBER]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="FLIGHT_NUMBER"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[FLIGHT_NUMBER]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[FLIGHT_NUMBER]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[TAIL_NUMBER]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="TAIL_NUMBER"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[TAIL_NUMBER]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[TAIL_NUMBER]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ORIGIN_AIRPORT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ORIGIN_AIRPORT"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ORIGIN_AIRPORT]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ORIGIN_AIRPORT]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DESTINATION_AIRPORT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DESTINATION_AIRPORT"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DESTINATION_AIRPORT]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DESTINATION_AIRPORT]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[SCHEDULED_DEPARTURE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="SCHEDULED_DEPARTURE"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[SCHEDULED_DEPARTURE]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[SCHEDULED_DEPARTURE]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DEPARTURE_TIME]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DEPARTURE_TIME"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DEPARTURE_TIME]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DEPARTURE_TIME]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DEPARTURE_DELAY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DEPARTURE_DELAY"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DEPARTURE_DELAY]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DEPARTURE_DELAY]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[TAXI_OUT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="TAXI_OUT"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[TAXI_OUT]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[TAXI_OUT]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[WHEELS_OFF]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="WHEELS_OFF"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[WHEELS_OFF]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[WHEELS_OFF]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[SCHEDULED_TIME]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="SCHEDULED_TIME"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[SCHEDULED_TIME]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[SCHEDULED_TIME]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ELAPSED_TIME]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ELAPSED_TIME"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ELAPSED_TIME]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ELAPSED_TIME]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[AIR_TIME]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="AIR_TIME"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[AIR_TIME]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[AIR_TIME]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DISTANCE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DISTANCE"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DISTANCE]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DISTANCE]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[WHEELS_ON]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="WHEELS_ON"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[WHEELS_ON]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[WHEELS_ON]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[TAXI_IN]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="TAXI_IN"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[TAXI_IN]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[TAXI_IN]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[SCHEDULED_ARRIVAL]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="SCHEDULED_ARRIVAL"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[SCHEDULED_ARRIVAL]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[SCHEDULED_ARRIVAL]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ARRIVAL_TIME]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ARRIVAL_TIME"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ARRIVAL_TIME]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ARRIVAL_TIME]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ARRIVAL_DELAY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ARRIVAL_DELAY"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ARRIVAL_DELAY]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ARRIVAL_DELAY]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DIVERTED]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DIVERTED"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DIVERTED]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DIVERTED]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[CANCELLED]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CANCELLED"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CANCELLED]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CANCELLED]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[CANCELLATION_REASON]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CANCELLATION_REASON"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CANCELLATION_REASON]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CANCELLATION_REASON]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[AIR_SYSTEM_DELAY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="AIR_SYSTEM_DELAY"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[AIR_SYSTEM_DELAY]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[AIR_SYSTEM_DELAY]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[SECURITY_DELAY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="SECURITY_DELAY"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[SECURITY_DELAY]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[SECURITY_DELAY]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[AIRLINE_DELAY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="AIRLINE_DELAY"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[AIRLINE_DELAY]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[AIRLINE_DELAY]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[LATE_AIRCRAFT_DELAY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="LATE_AIRCRAFT_DELAY"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[LATE_AIRCRAFT_DELAY]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[LATE_AIRCRAFT_DELAY]" />
+                    <inputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[WEATHER_DELAY]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="WEATHER_DELAY"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[WEATHER_DELAY]"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[WEATHER_DELAY]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[YEAR]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="YEAR" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[MONTH]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="MONTH" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DAY" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DAY_OF_WEEK]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DAY_OF_WEEK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[AIRLINE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="AIRLINE" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[FLIGHT_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="FLIGHT_NUMBER" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[TAIL_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TAIL_NUMBER" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ORIGIN_AIRPORT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ORIGIN_AIRPORT" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DESTINATION_AIRPORT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DESTINATION_AIRPORT" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[SCHEDULED_DEPARTURE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="SCHEDULED_DEPARTURE" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DEPARTURE_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DEPARTURE_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DEPARTURE_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DEPARTURE_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[TAXI_OUT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TAXI_OUT" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[WHEELS_OFF]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="WHEELS_OFF" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[SCHEDULED_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="SCHEDULED_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ELAPSED_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ELAPSED_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[AIR_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="AIR_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DISTANCE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DISTANCE" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[WHEELS_ON]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="WHEELS_ON" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[TAXI_IN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TAXI_IN" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[SCHEDULED_ARRIVAL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="SCHEDULED_ARRIVAL" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ARRIVAL_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ARRIVAL_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ARRIVAL_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ARRIVAL_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DIVERTED]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DIVERTED" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CANCELLED]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CANCELLED" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CANCELLATION_REASON]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CANCELLATION_REASON" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[AIR_SYSTEM_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="AIR_SYSTEM_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[SECURITY_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="SECURITY_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[AIRLINE_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="AIRLINE_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[LATE_AIRCRAFT_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="LATE_AIRCRAFT_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[WEATHER_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="WEATHER_DELAY" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Charger CSV vers staging\Source du fichier plat"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Source du fichier plat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source du fichier plat"
+              localeId="1036"
+              name="Source du fichier plat"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Spécifie si les colonnes dont la longueur est zéro sont traitées comme des valeurs NULL."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom d'une colonne de sortie contenant le nom du fichier. Si aucun nom n'est spécifié, aucune colonne de sortie contenant le nom du fichier ne sera générée."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[FCM_flights]"
+                  connectionManagerRefId="Package.ConnectionManagers[FCM_flights]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat]"
+                  name="Sortie de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[YEAR]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[YEAR]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[YEAR]"
+                      name="YEAR"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[MONTH]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[MONTH]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[MONTH]"
+                      name="MONTH"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DAY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DAY]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DAY]"
+                      name="DAY"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DAY_OF_WEEK]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DAY_OF_WEEK]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DAY_OF_WEEK]"
+                      name="DAY_OF_WEEK"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[AIRLINE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[AIRLINE]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[AIRLINE]"
+                      name="AIRLINE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[FLIGHT_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[FLIGHT_NUMBER]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[FLIGHT_NUMBER]"
+                      name="FLIGHT_NUMBER"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[TAIL_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[TAIL_NUMBER]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[TAIL_NUMBER]"
+                      name="TAIL_NUMBER"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ORIGIN_AIRPORT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ORIGIN_AIRPORT]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ORIGIN_AIRPORT]"
+                      name="ORIGIN_AIRPORT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DESTINATION_AIRPORT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DESTINATION_AIRPORT]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DESTINATION_AIRPORT]"
+                      name="DESTINATION_AIRPORT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[SCHEDULED_DEPARTURE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[SCHEDULED_DEPARTURE]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[SCHEDULED_DEPARTURE]"
+                      name="SCHEDULED_DEPARTURE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DEPARTURE_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DEPARTURE_TIME]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DEPARTURE_TIME]"
+                      name="DEPARTURE_TIME"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DEPARTURE_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DEPARTURE_DELAY]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DEPARTURE_DELAY]"
+                      name="DEPARTURE_DELAY"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[TAXI_OUT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[TAXI_OUT]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[TAXI_OUT]"
+                      name="TAXI_OUT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[WHEELS_OFF]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[WHEELS_OFF]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[WHEELS_OFF]"
+                      name="WHEELS_OFF"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[SCHEDULED_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[SCHEDULED_TIME]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[SCHEDULED_TIME]"
+                      name="SCHEDULED_TIME"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ELAPSED_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ELAPSED_TIME]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ELAPSED_TIME]"
+                      name="ELAPSED_TIME"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[AIR_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[AIR_TIME]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[AIR_TIME]"
+                      name="AIR_TIME"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DISTANCE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DISTANCE]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DISTANCE]"
+                      name="DISTANCE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[WHEELS_ON]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[WHEELS_ON]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[WHEELS_ON]"
+                      name="WHEELS_ON"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[TAXI_IN]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[TAXI_IN]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[TAXI_IN]"
+                      name="TAXI_IN"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[SCHEDULED_ARRIVAL]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[SCHEDULED_ARRIVAL]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[SCHEDULED_ARRIVAL]"
+                      name="SCHEDULED_ARRIVAL"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ARRIVAL_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ARRIVAL_TIME]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ARRIVAL_TIME]"
+                      name="ARRIVAL_TIME"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ARRIVAL_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ARRIVAL_DELAY]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[ARRIVAL_DELAY]"
+                      name="ARRIVAL_DELAY"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DIVERTED]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DIVERTED]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DIVERTED]"
+                      name="DIVERTED"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CANCELLED]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CANCELLED]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CANCELLED]"
+                      name="CANCELLED"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CANCELLATION_REASON]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CANCELLATION_REASON]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CANCELLATION_REASON]"
+                      name="CANCELLATION_REASON"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[AIR_SYSTEM_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[AIR_SYSTEM_DELAY]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[AIR_SYSTEM_DELAY]"
+                      name="AIR_SYSTEM_DELAY"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[SECURITY_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[SECURITY_DELAY]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[SECURITY_DELAY]"
+                      name="SECURITY_DELAY"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[AIRLINE_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[AIRLINE_DELAY]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[AIRLINE_DELAY]"
+                      name="AIRLINE_DELAY"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[LATE_AIRCRAFT_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[LATE_AIRCRAFT_DELAY]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[LATE_AIRCRAFT_DELAY]"
+                      name="LATE_AIRCRAFT_DELAY"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[WEATHER_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[WEATHER_DELAY]"
+                      length="50"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[WEATHER_DELAY]"
+                      name="WEATHER_DELAY"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[YEAR]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="YEAR" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[MONTH]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="MONTH" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DAY" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DAY_OF_WEEK]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DAY_OF_WEEK" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[AIRLINE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="AIRLINE" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[FLIGHT_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="FLIGHT_NUMBER" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[TAIL_NUMBER]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TAIL_NUMBER" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ORIGIN_AIRPORT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ORIGIN_AIRPORT" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DESTINATION_AIRPORT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DESTINATION_AIRPORT" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[SCHEDULED_DEPARTURE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="SCHEDULED_DEPARTURE" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DEPARTURE_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DEPARTURE_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DEPARTURE_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DEPARTURE_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[TAXI_OUT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TAXI_OUT" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[WHEELS_OFF]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="WHEELS_OFF" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[SCHEDULED_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="SCHEDULED_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ELAPSED_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ELAPSED_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[AIR_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="AIR_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DISTANCE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DISTANCE" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[WHEELS_ON]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="WHEELS_ON" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[TAXI_IN]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="TAXI_IN" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[SCHEDULED_ARRIVAL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="SCHEDULED_ARRIVAL" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ARRIVAL_TIME]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ARRIVAL_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[ARRIVAL_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ARRIVAL_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DIVERTED]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DIVERTED" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CANCELLED]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CANCELLED" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CANCELLATION_REASON]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CANCELLATION_REASON" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[AIR_SYSTEM_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="AIR_SYSTEM_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[SECURITY_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="SECURITY_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[AIRLINE_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="AIRLINE_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[LATE_AIRCRAFT_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="LATE_AIRCRAFT_DELAY" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[WEATHER_DELAY]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="WEATHER_DELAY" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Colonne de sortie d'erreur de source de fichier plat"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      name="Colonne de sortie d'erreur de source de fichier plat" />
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Charger CSV vers staging.Paths[Sortie de source de fichier plat]"
+              endId="Package\DFT - Charger CSV vers staging\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source de fichier plat"
+              startId="Package\DFT - Charger CSV vers staging\Source du fichier plat.Outputs[Sortie de source de fichier plat]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Construire la correspondance"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{49C86CCC-2E4B-4046-98BB-22D7A3B3C898}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Construire la correspondance"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B51AFD8-8D1E-4B04-913C-9C964B64C437}"
+          SQLTask:SqlStatementSource="EXEC dbo.sp_build_airport_map;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Corriger octobre"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{0872DE53-D239-4ADA-992E-324842877E3C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Corriger octobre"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B51AFD8-8D1E-4B04-913C-9C964B64C437}"
+          SQLTask:SqlStatementSource="EXEC dbo.sp_fix_october_codes;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Vider faits et rejets"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{F4D673D6-AED5-4186-A8DD-A583CE5A768D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Vider faits et rejets"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B51AFD8-8D1E-4B04-913C-9C964B64C437}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE fact_flights;&#xA;     TRUNCATE TABLE err_flights;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Vider le staging"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{C0A719C4-1076-4807-B0C0-7AB9F3B930C6}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Vider le staging"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7B51AFD8-8D1E-4B04-913C-9C964B64C437}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg_flights;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{3A82F485-7E78-496F-A971-1F73F3E2BD4E}"
+      DTS:From="Package\SQL - Vider le staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\DFT - Charger CSV vers staging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{89484851-02BF-49AF-ABE8-2967E64D8B9A}"
+      DTS:From="Package\DFT - Charger CSV vers staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\SQL - Construire la correspondance" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{F5350F45-A270-4345-A4A8-F99E4832826D}"
+      DTS:From="Package\SQL - Construire la correspondance"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\SQL - Corriger octobre" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{4387CE4A-ABFB-4365-827B-FB82F7D3E6B7}"
+      DTS:From="Package\SQL - Corriger octobre"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 3"
+      DTS:To="Package\SQL - Vider faits et rejets" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="228,74.4"
+          Id="Package\DFT - Charger CSV vers staging"
+          TopLeft="347.999982925753,78.8333330319987" />
+        <NodeLayout
+          Size="243.2,41.6"
+          Id="Package\SQL - Construire la correspondance"
+          TopLeft="359.166647042666,189.799998680154" />
+        <NodeLayout
+          Size="243.2,41.6"
+          Id="Package\SQL - Corriger octobre"
+          TopLeft="369.16664649629,275.599998083512" />
+        <NodeLayout
+          Size="243.2,53.6"
+          Id="Package\SQL - Vider faits et rejets"
+          TopLeft="368.333313208488,349.26666423791" />
+        <NodeLayout
+          Size="243.2,41.6"
+          Id="Package\SQL - Vider le staging"
+          TopLeft="323.33331566718,1.06581410364015E-14" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="444.93331566718,41.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="17.0666672585738,37.2333330319987"
+              Start="0,0"
+              End="17.0666672585738,29.7333330319987">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.6166665159994" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.6166665159994"
+                    Point2="0,18.6166665159994"
+                    Point3="4,18.6166665159994" />
+                  <mssgle:LineSegment
+                    End="13.0666672585738,18.6166665159994" />
+                  <mssgle:CubicBezierSegment
+                    Point1="13.0666672585738,18.6166665159994"
+                    Point2="17.0666672585738,18.6166665159994"
+                    Point3="17.0666672585738,22.6166665159994" />
+                  <mssgle:LineSegment
+                    End="17.0666672585738,29.7333330319987" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="461.999982925753,153.233333031999">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="18.7666641169126,36.5666656481557"
+              Start="0,0"
+              End="18.7666641169126,29.0666656481557">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.2833328240778" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.2833328240778"
+                    Point2="0,18.2833328240778"
+                    Point3="4,18.2833328240778" />
+                  <mssgle:LineSegment
+                    End="14.7666641169126,18.2833328240778" />
+                  <mssgle:CubicBezierSegment
+                    Point1="14.7666641169126,18.2833328240778"
+                    Point2="18.7666641169126,18.2833328240778"
+                    Point3="18.7666641169126,22.2833328240778" />
+                  <mssgle:LineSegment
+                    End="18.7666641169126,29.0666656481557" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="480.766647042666,231.399998680154">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="9.99999945362424,44.1999994033576"
+              Start="0,0"
+              End="9.99999945362424,36.6999994033576">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.0999997016788" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.0999997016788"
+                    Point2="0,22.0999997016788"
+                    Point3="4,22.0999997016788" />
+                  <mssgle:LineSegment
+                    End="5.99999945362424,22.0999997016788" />
+                  <mssgle:CubicBezierSegment
+                    Point1="5.99999945362424,22.0999997016788"
+                    Point2="9.99999945362424,22.0999997016788"
+                    Point3="9.99999945362424,26.0999997016788" />
+                  <mssgle:LineSegment
+                    End="9.99999945362424,36.6999994033576" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 3]"
+          TopLeft="490.349979852389,317.199998083512">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.066666154398"
+              Start="0,0"
+              End="0,24.566666154398">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.566666154398" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Charger CSV vers staging">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="176,41.6"
+          Id="Package\DFT - Charger CSV vers staging\Source du fichier plat"
+          TopLeft="321.666668959789,68.5999978619811" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\DFT - Charger CSV vers staging\Destination OLE DB"
+          TopLeft="403.499997464319,258.066661939555" />
+        <EdgeLayout
+          Id="Package\DFT - Charger CSV vers staging.Paths[Sortie de source de fichier plat]"
+          TopLeft="409.666668959789,110.199997861981">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="79.43332850453,147.866664077574"
+              Start="0,0"
+              End="79.43332850453,140.366664077574">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,69.9333320387869" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,69.9333320387869"
+                    Point2="0,73.9333320387869"
+                    Point3="4,73.9333320387869" />
+                  <mssgle:LineSegment
+                    End="75.43332850453,73.9333320387869" />
+                  <mssgle:CubicBezierSegment
+                    Point1="75.43332850453,73.9333320387869"
+                    Point2="79.43332850453,73.9333320387869"
+                    Point3="79.43332850453,77.9333320387869" />
+                  <mssgle:LineSegment
+                    End="79.43332850453,140.366664077574" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Charger CSV vers staging\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

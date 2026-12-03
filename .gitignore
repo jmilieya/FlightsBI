@@ -1,0 +1,12 @@
+*.csv
+*.bak
+*.pbix
+*.jpg
+.vs/
+bin/
+obj/
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+pbi_backup/
+!powerbi/Flights_Dashboard.Report/StaticResources/RegisteredResources/*.jpg
+*.user

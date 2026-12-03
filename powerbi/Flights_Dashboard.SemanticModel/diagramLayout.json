@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 61.601556623432714
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 873.424441500013,
+            "y": 430.2032788123206
+          },
+          "nodeIndex": "Cause",
+          "nodeLineageTag": "93b84ae3-c1b5-5297-a92b-0d3c94e09a56",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 639.42444150001313,
+            "y": 277.49492208674656
+          },
+          "nodeIndex": "dim_airline",
+          "nodeLineageTag": "bf564ff9-77fd-5d7e-bd19-acd6757f6e71",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 432.85933288431994,
+            "y": -50
+          },
+          "nodeIndex": "dim_airport",
+          "nodeLineageTag": "f59bce41-58d6-50ac-ae00-a3c77de1c874",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 262.13158116121974,
+            "y": 638.40655762464121
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "69f3da99-181a-54c8-bb44-5ea8561848db",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 457.78884218790319
+          },
+          "nodeIndex": "dim_time_slot",
+          "nodeLineageTag": "f7b38bd0-eeae-56a4-9b5b-ec6987081dca",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.54680445227541,
+            "y": 278.92942687603971
+          },
+          "nodeIndex": "fact_flights",
+          "nodeLineageTag": "a81302f1-c691-5ccd-bed7-8a57d3b6656e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 62.336089590424194,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}
