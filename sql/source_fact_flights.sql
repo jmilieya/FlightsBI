@@ -53,7 +53,7 @@ k AS (
     LEFT JOIN dbo.dim_time_slot ts
            ON ts.hour_key = (src.scheduled_departure / 100) % 24   -- 2400 -> 0
 )
-SELECT TOP 100000
+SELECT
     date_key, airline_key, origin_airport_key, destination_airport_key, scheduled_hour_key,
     flight_number, tail_number, scheduled_departure, scheduled_arrival, scheduled_time, elapsed_time,
     departure_delay, arrival_delay, taxi_out, taxi_in, air_time, distance,
