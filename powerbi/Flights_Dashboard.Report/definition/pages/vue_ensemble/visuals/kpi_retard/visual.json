@@ -6,7 +6,7 @@
     "y": 156,
     "z": 600,
     "width": 405,
-    "height": 104,
+    "height": 112,
     "tabOrder": 600
   },
   "visual": {
@@ -18,7 +18,7 @@
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "32D"
+                  "Value": "38D"
                 }
               }
             }

@@ -3,10 +3,10 @@
   "name": "note_anneau",
   "position": {
     "x": 16,
-    "y": 574,
+    "y": 544,
     "z": 1100,
     "width": 405,
-    "height": 84,
+    "height": 114,
     "tabOrder": 1100
   },
   "visual": {
@@ -100,8 +100,8 @@
                 }
               },
               "queryRef": "fact_flights.Taux retard 15 min",
-              "nativeQueryRef": "taux de retard sur les vols opérés ; les % de l'anneau portent sur tous les vols, annulés compris",
-              "displayName": "taux de retard sur les vols opérés ; les % de l'anneau portent sur tous les vols, annulés compris"
+              "nativeQueryRef": "% sur tous les vols, annulés compris ; ce taux = vols opérés",
+              "displayName": "% sur tous les vols, annulés compris ; ce taux = vols opérés"
             }
           ]
         }

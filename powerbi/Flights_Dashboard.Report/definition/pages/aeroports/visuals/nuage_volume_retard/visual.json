@@ -1,44 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "nuage_volume_retard",
   "position": {
     "x": 859,
     "y": 156,
     "z": 800,
-    "width": 405,
     "height": 502,
+    "width": 405,
     "tabOrder": 800
   },
   "visual": {
     "visualType": "scatterChart",
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_flights"
-                    }
-                  },
-                  "Property": "T nuage"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -56,6 +28,7 @@
               },
               "queryRef": "dim_airport.iata_code",
               "nativeQueryRef": "Aéroport",
+              "active": true,
               "displayName": "Aéroport"
             }
           ]
@@ -75,6 +48,7 @@
               },
               "queryRef": "fact_flights.Nb vols",
               "nativeQueryRef": "Départs (échelle log)",
+              "active": true,
               "displayName": "Départs (échelle log)"
             }
           ]
@@ -117,6 +91,20 @@
                   "Value": "'Continuous'"
                 }
               }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Départs (échelle log, K = milliers)'"
+                }
+              }
             }
           }
         }
@@ -151,6 +139,34 @@
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_flights"
+                    }
+                  },
+                  "Property": "T nuage"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }

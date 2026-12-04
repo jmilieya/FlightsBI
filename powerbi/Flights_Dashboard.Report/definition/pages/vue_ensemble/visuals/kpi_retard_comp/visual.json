@@ -3,10 +3,10 @@
   "name": "kpi_retard_comp",
   "position": {
     "x": 24,
-    "y": 226,
+    "y": 238,
     "z": 700,
     "width": 389,
-    "height": 30,
+    "height": 28,
     "tabOrder": 700
   },
   "visual": {
