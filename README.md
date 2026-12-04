@@ -50,6 +50,29 @@ Toutes les lignes sources sont donc prises en compte, soit dans la table de fait
 - **L'avion précédent** explique **40 %** des minutes de retard (effet domino).
 - **20h** est le pire créneau horaire de départ.
 
+## Aperçu du rapport
+
+### Accueil
+![Accueil](docs/01_accueil.png)
+
+### Vue d'ensemble
+![Vue d'ensemble](docs/02_vue_ensemble.png)
+
+### Pourquoi les retards ?
+![Pourquoi les retards ?](docs/03_pourquoi_les_retards.png)
+
+### Effet domino
+![Effet domino](docs/04_effet_domino.png)
+
+### Quand voler ?
+![Quand voler ?](docs/05_quand_voler.png)
+
+### Aéroports
+![Aéroports](docs/06_aeroports.png)
+
+### Décisions
+![Décisions](docs/07_decisions.png)
+
 ## Comment rejouer le projet
 
 1. Placer les fichiers CSV de Flights 2015 dans `C:\ETL\flights`.
